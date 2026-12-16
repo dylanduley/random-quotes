@@ -4,15 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Roll the dice for a good reminder.">
+  <meta name="color-scheme" content="light dark">
   <title>Things to Remember</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>">
   <link rel="stylesheet" href="style.css">
+  <script>
+    try {
+      const theme = localStorage.getItem("theme");
+      if (theme) document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
 </head>
 <body>
   <main>
     <h1>Things to Remember</h1>
 
-    <figure class="card" aria-live="polite">
+    <figure class="quote" aria-live="polite">
       <blockquote id="quote-text"></blockquote>
       <figcaption id="quote-author"></figcaption>
     </figure>
@@ -24,9 +31,14 @@
           <g id="pips"></g>
         </svg>
       </button>
-      <button id="copy" type="button">Copy</button>
+      <button class="link" id="copy" type="button">copy</button>
     </div>
   </main>
+
+  <footer>
+    <span id="count"></span> ·
+    <button class="link" id="theme-toggle" type="button"></button>
+  </footer>
 
   <script src="quotes.js"></script>
   <script src="script.js"></script>

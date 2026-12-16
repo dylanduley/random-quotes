@@ -1,61 +1,83 @@
+:root {
+  --bg: #fff;
+  --text: #111;
+  --muted: #666;
+  --rule: #ccc;
+}
+
+:root[data-theme="dark"] {
+  --bg: #111;
+  --text: #e8e8e8;
+  --muted: #999;
+  --rule: #444;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111;
+    --text: #e8e8e8;
+    --muted: #999;
+    --rule: #444;
+  }
+}
+
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  background: #fff;
-  color: #000;
+  background: var(--bg);
+  color: var(--text);
   font-family: "Times New Roman", Times, serif;
+  font-size: 18px;
+}
+
+main,
+footer {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
 }
 
 main {
-  min-height: 100vh;
-  padding: 2rem 1rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1.5rem;
+  min-height: calc(100vh - 4rem);
+  padding-top: 18vh;
 }
 
 h1 {
-  margin: 0;
-  font-size: 1.5rem;
+  margin: 0 0 2.5rem;
+  font-size: 1.3rem;
 }
 
-.card {
-  width: 100%;
-  max-width: 36rem;
-  min-height: 18rem;
+.quote {
   margin: 0;
-  padding: 2rem;
-  border: 1px solid #000;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  text-align: center;
+  min-height: 12rem;
   transition: opacity 0.2s ease;
 }
 
-.card.is-hidden {
+.quote.is-hidden {
   opacity: 0;
 }
 
 blockquote {
   margin: 0;
-  font-size: 1.5rem;
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--rule);
+  font-size: 1.6rem;
   line-height: 1.4;
   white-space: pre-line;
 }
 
 blockquote.is-long {
-  font-size: 1.2rem;
+  font-size: 1.25rem;
+  line-height: 1.5;
 }
 
 figcaption {
   margin-top: 1rem;
-  font-size: 1.1rem;
+  padding-left: 1.25rem;
+  color: var(--muted);
 }
 
 figcaption::before {
@@ -63,14 +85,15 @@ figcaption::before {
 }
 
 .controls {
+  margin-top: 2rem;
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.25rem;
 }
 
 .dice {
-  width: 3.5rem;
-  height: 3.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
   padding: 0;
   border: 0;
   background: none;
@@ -85,8 +108,8 @@ figcaption::before {
 
 .dice rect {
   fill: #fff;
-  stroke: #000;
-  stroke-width: 2;
+  stroke: var(--text);
+  stroke-width: 3;
 }
 
 .dice circle {
@@ -103,23 +126,57 @@ figcaption::before {
   }
 }
 
+.link {
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.link:hover {
+  color: var(--muted);
+}
+
+footer {
+  height: 4rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+footer .link {
+  color: var(--muted);
+}
+
+footer .link:hover {
+  color: var(--text);
+}
+
+.dice:focus-visible,
+.link:focus-visible {
+  outline: 1px dotted currentColor;
+  outline-offset: 4px;
+}
+
 @media (max-width: 540px) {
-  .card {
-    min-height: 15rem;
-    padding: 1.25rem;
+  main {
+    padding-top: 12vh;
   }
 
   blockquote {
-    font-size: 1.3rem;
+    font-size: 1.35rem;
   }
 
   blockquote.is-long {
-    font-size: 1.05rem;
+    font-size: 1.1rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card {
+  .quote {
     transition: none;
   }
 

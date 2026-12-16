@@ -1,9 +1,11 @@
-const card = document.querySelector(".card");
+const quoteBox = document.querySelector(".quote");
 const quoteText = document.getElementById("quote-text");
 const quoteAuthor = document.getElementById("quote-author");
 const diceButton = document.getElementById("dice");
 const copyButton = document.getElementById("copy");
 const pips = document.getElementById("pips");
+const themeToggle = document.getElementById("theme-toggle");
+const count = document.getElementById("count");
 
 const FACES = [
   [[50, 50]],
@@ -67,10 +69,10 @@ function roll() {
   diceButton.classList.add("is-rolling");
   setTimeout(() => drawFace(face), 250);
 
-  card.classList.add("is-hidden");
+  quoteBox.classList.add("is-hidden");
   setTimeout(() => {
     showQuote(nextQuote());
-    card.classList.remove("is-hidden");
+    quoteBox.classList.remove("is-hidden");
     rolling = false;
   }, 200);
 }
@@ -79,14 +81,34 @@ async function copyQuote() {
   const { text, author } = QUOTES[current];
   try {
     await navigator.clipboard.writeText(author ? `"${text}" — ${author}` : text);
-    copyButton.textContent = "Copied";
+    copyButton.textContent = "copied";
   } catch {
-    copyButton.textContent = "Couldn't copy";
+    copyButton.textContent = "couldn't copy";
   }
-  setTimeout(() => (copyButton.textContent = "Copy"), 1500);
+  setTimeout(() => (copyButton.textContent = "copy"), 1500);
+}
+
+function isDark() {
+  const theme = document.documentElement.dataset.theme;
+  if (theme) return theme === "dark";
+  return window.matchMedia("(prefers-color-scheme: dark)").matches;
+}
+
+function updateThemeLabel() {
+  themeToggle.textContent = isDark() ? "light mode" : "dark mode";
+}
+
+function toggleTheme() {
+  const theme = isDark() ? "light" : "dark";
+  document.documentElement.dataset.theme = theme;
+  try {
+    localStorage.setItem("theme", theme);
+  } catch {}
+  updateThemeLabel();
 }
 
 diceButton.addEventListener("click", roll);
+themeToggle.addEventListener("click", toggleTheme);
 copyButton.addEventListener("click", copyQuote);
 
 document.addEventListener("keydown", (event) => {
@@ -96,5 +118,8 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+count.textContent = `${QUOTES.length} quotes`;
+updateThemeLabel();
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", updateThemeLabel);
 drawFace(face);
 showQuote(nextQuote());
