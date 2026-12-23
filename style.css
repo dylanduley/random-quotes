@@ -1,23 +1,43 @@
+@font-face {
+  font-family: "Crimson Text";
+  src: url("fonts/CrimsonText-Regular.woff") format("woff");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Crimson Text";
+  src: url("fonts/CrimsonText-Italic.woff") format("woff");
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Crimson Text";
+  src: url("fonts/CrimsonText-SemiBold.woff") format("woff");
+  font-weight: 600;
+  font-display: swap;
+}
+
 :root {
+  color-scheme: light;
   --bg: #fff;
-  --text: #111;
+  --text: #1a1a1a;
   --muted: #666;
-  --rule: #ccc;
 }
 
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --bg: #111;
   --text: #e8e8e8;
-  --muted: #999;
-  --rule: #444;
+  --muted: #a0a0a0;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --bg: #111;
     --text: #e8e8e8;
-    --muted: #999;
-    --rule: #444;
+    --muted: #a0a0a0;
   }
 }
 
@@ -25,34 +45,44 @@
   box-sizing: border-box;
 }
 
+html {
+  font-size: 112.5%;
+}
+
 body {
+  min-height: 100vh;
   margin: 0;
+  display: flex;
+  flex-direction: column;
   background: var(--bg);
   color: var(--text);
-  font-family: "Times New Roman", Times, serif;
-  font-size: 18px;
+  font-family: "Crimson Text", Georgia, "Times New Roman", serif;
 }
 
 main,
 footer {
-  max-width: 36rem;
+  width: 100%;
+  max-width: 38rem;
   margin: 0 auto;
-  padding: 0 1.25rem;
+  padding: 0 1.5rem;
 }
 
 main {
-  min-height: calc(100vh - 4rem);
-  padding-top: 18vh;
+  flex: 1;
+  padding-top: 16vh;
 }
 
 h1 {
-  margin: 0 0 2.5rem;
-  font-size: 1.3rem;
+  margin: 0 0 2rem;
+  font-size: 1.2rem;
+  font-weight: normal;
+  font-style: italic;
+  color: var(--muted);
 }
 
 .quote {
+  min-height: 13rem;
   margin: 0;
-  min-height: 12rem;
   transition: opacity 0.2s ease;
 }
 
@@ -62,39 +92,48 @@ h1 {
 
 blockquote {
   margin: 0;
-  padding-left: 1.25rem;
-  border-left: 2px solid var(--rule);
-  font-size: 1.6rem;
-  line-height: 1.4;
+  font-size: 1.8rem;
+  line-height: 1.35;
+  text-indent: -0.34em;
+  text-wrap: pretty;
   white-space: pre-line;
 }
 
+blockquote::before {
+  content: "“";
+}
+
+blockquote::after {
+  content: "”";
+}
+
 blockquote.is-long {
-  font-size: 1.25rem;
-  line-height: 1.5;
+  font-size: 1.35rem;
+  line-height: 1.45;
 }
 
 figcaption {
   margin-top: 1rem;
-  padding-left: 1.25rem;
-  color: var(--muted);
+  font-size: 1.1rem;
+  font-weight: 600;
 }
 
 figcaption::before {
-  content: "— ";
+  content: "― ";
 }
 
 .controls {
-  margin-top: 2rem;
+  margin-top: 1.5rem;
   display: flex;
   align-items: center;
   gap: 1.25rem;
 }
 
 .dice {
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 3rem;
+  height: 3rem;
   padding: 0;
+  color: inherit;
   border: 0;
   background: none;
   cursor: pointer;
@@ -108,7 +147,7 @@ figcaption::before {
 
 .dice rect {
   fill: #fff;
-  stroke: var(--text);
+  stroke: #1a1a1a;
   stroke-width: 3;
 }
 
@@ -133,45 +172,39 @@ figcaption::before {
   background: none;
   border: 0;
   text-decoration: underline;
+  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   cursor: pointer;
 }
 
 .link:hover {
-  color: var(--muted);
+  text-decoration-thickness: 2px;
 }
 
 footer {
-  height: 4rem;
+  padding-top: 2rem;
+  padding-bottom: 1.5rem;
   font-size: 0.9rem;
   color: var(--muted);
 }
 
-footer .link {
-  color: var(--muted);
-}
-
-footer .link:hover {
-  color: var(--text);
-}
-
 .dice:focus-visible,
 .link:focus-visible {
-  outline: 1px dotted currentColor;
+  outline: 2px solid currentColor;
   outline-offset: 4px;
 }
 
 @media (max-width: 540px) {
   main {
-    padding-top: 12vh;
+    padding-top: 10vh;
   }
 
   blockquote {
-    font-size: 1.35rem;
+    font-size: 1.5rem;
   }
 
   blockquote.is-long {
-    font-size: 1.1rem;
+    font-size: 1.2rem;
   }
 }
 

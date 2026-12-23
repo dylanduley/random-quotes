@@ -5,7 +5,7 @@ const diceButton = document.getElementById("dice");
 const copyButton = document.getElementById("copy");
 const pips = document.getElementById("pips");
 const themeToggle = document.getElementById("theme-toggle");
-const count = document.getElementById("count");
+const position = document.getElementById("position");
 
 const FACES = [
   [[50, 50]],
@@ -20,6 +20,7 @@ let face = 4;
 let deck = [];
 let current = null;
 let rolling = false;
+let copyTimer = null;
 
 function drawFace(index) {
   pips.innerHTML = FACES[index]
@@ -52,6 +53,7 @@ function showQuote({ text, author }) {
   quoteText.classList.toggle("is-long", text.length > 160);
   quoteAuthor.textContent = author || "";
   quoteAuthor.hidden = !author;
+  position.textContent = `${QUOTES.length - deck.length} of ${QUOTES.length}`;
 }
 
 function roll() {
@@ -80,12 +82,13 @@ function roll() {
 async function copyQuote() {
   const { text, author } = QUOTES[current];
   try {
-    await navigator.clipboard.writeText(author ? `"${text}" — ${author}` : text);
+    await navigator.clipboard.writeText(author ? `“${text}” — ${author}` : `“${text}”`);
     copyButton.textContent = "copied";
   } catch {
-    copyButton.textContent = "couldn't copy";
+    copyButton.textContent = "couldn’t copy";
   }
-  setTimeout(() => (copyButton.textContent = "copy"), 1500);
+  clearTimeout(copyTimer);
+  copyTimer = setTimeout(() => (copyButton.textContent = "copy"), 1500);
 }
 
 function isDark() {
@@ -114,11 +117,10 @@ copyButton.addEventListener("click", copyQuote);
 document.addEventListener("keydown", (event) => {
   if (event.code === "Space" && event.target === document.body) {
     event.preventDefault();
-    roll();
+    if (!event.repeat) roll();
   }
 });
 
-count.textContent = `${QUOTES.length} quotes`;
 updateThemeLabel();
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", updateThemeLabel);
 drawFace(face);
